@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>محمد امیدیان | طراح گرافیک و هویت بصری</title>
+    
+    <!-- سئو و متا تگ‌های پیشرفته -->
+    <meta name="description" content="وب‌سایت رسمی محمد امیدیان، طراح گرافیک و هویت بصری. طراحی لوگو، پوستر، کارت ویزیت و مدیریت بصری شبکه‌های اجتماعی با بالاترین کیفیت.">
+    <meta name="keywords" content="طراحی گرافیک, لوگو, هویت بصری, محمد امیدیان, طراحی پوستر, کارت ویزیت, گرافیست حرفه‌ای">
+    <meta name="author" content="Mohammad Omidian">
+    <meta name="theme-color" content="#2f6f68">
+    
+    <!-- Open Graph برای نمایش زیبا در شبکه‌های اجتماعی -->
+    <meta property="og:title" content="محمد امیدیان | طراح گرافیک و هویت بصری">
+    <meta property="og:description" content="طراحی خلاقانه و حرفه‌ای برای برند شما. مشاهده نمونه‌کارها و درخواست نوبت طراحی.">
+    <meta property="og:image" content="profile.jpg"> <!-- TODO: عکس پروفایل خود را کنار فایل بگذارید -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+
+    <!-- فونت وزیرمتن از CDN پایدار jsDelivr -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        /* =========================================
+           ۱. متغیرهای اصلی (برای تغییر آسان تم)
+           ========================================= */
+        :root {
+            --bg-color: #faf7f2;
+            --primary-color: #2f6f68;
+            --primary-dark: #245751;
+            --accent-color: #d98a3c;
+            --accent-hover: #c07a32;
+            --text-dark: #2c3e50;
+            --text-light: #546e7a;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --shadow-sm: 0 4px 6px rgba(47, 111, 104, 0.05);
+            --shadow-md: 0 10px 30px rgba(47, 111, 104, 0.08);
+            --shadow-lg: 0 20px 40px rgba(47, 111, 104, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --font-main: 'Vazirmatn', Tahoma, sans-serif;
+        }
+
+        /* =========================================
+           ۲. تنظیمات پایه و ریست
+           ========================================= */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.9;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        /* جلوگیری از زوم خودکار در iOS */
+        input, select, textarea { font-size: 16px !important; }
+
+        /* =========================================
+           ۳. کامپوننت‌های عمومی
+           ========================================= */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px 28px; border-radius: 50px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: none; font-size: 1rem;
+        }
+        .btn-primary { background-color: var(--primary-color); color: var(--white); box-shadow: 0 4px 15px rgba(47, 111, 104, 0.3); }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(47, 111, 104, 0.4); }
+        .btn-accent { background-color: var(--accent-color); color: var(--white); box-shadow: 0 4px 15px rgba(217, 138, 60, 0.3); }
+        .btn-accent:hover { background-color: var(--accent-hover); transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-outline:hover { background: var(--primary-color); color: var(--white); }
+
+        .section-title {
+            text-align: center; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800;
+            color: var(--primary-color); margin-bottom: 3rem; position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 80px; height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            margin: 15px auto 0; border-radius: 2px;
+        }
+
+        /* =========================================
+           ۴. هدر و ناوبری
+           ========================================= */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: var(--glass-bg); backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-sm); padding: 15px 0; transition: 0.3s;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo {
+            display: flex; align-items: center; gap: 12px; font-weight: 800;
+            font-size: 1.4rem; color: var(--primary-color); cursor: pointer;
+        }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; color: var(--text-dark); position: relative; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; right: 0; width: 0; height: 2px;
+            background-color: var(--accent-color); transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-color); }
+        .nav-links a:hover::after { width: 100%; }
+        .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 5px; }
+
+        /* =========================================
+           ۵. بخش‌های اصلی صفحه
+           ========================================= */
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px; display: flex; align-items: center; justify-content: space-between;
+            min-height: 85vh; gap: 40px;
+        }
+        .hero-content { flex: 1; }
+        .hero-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.3; margin-bottom: 1rem; }
+        .hero-content .highlight { color: var(--accent-color); position: relative; display: inline-block; }
+        .hero-content .highlight::after {
+            content: ''; position: absolute; bottom: 5px; right: 0; width: 100%; height: 10px;
+            background-color: rgba(217, 138, 60, 0.2); z-index: -1; border-radius: 4px;
+        }
+        .hero-image { flex: 1; display: flex; justify-content: center; position: relative; }
+        .profile-frame {
+            width: 380px; height: 380px; border-radius: 50%; overflow: hidden;
+            border: 8px solid var(--white); box-shadow: var(--shadow-lg);
+            position: relative; background-color: #e8e4df;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .default-avatar {
+            width: 100%; height: 100%; display: none; align-items: center; justify-content: center;
+            background-color: #e8e4df; color: var(--primary-color);
+        }
+
+        /* Stats */
+        .stats-bar {
+            background: var(--white); padding: 40px; margin-top: -60px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md); display: flex; justify-content: space-around;
+            flex-wrap: wrap; gap: 30px; position: relative; z-index: 10; border: 1px solid rgba(0,0,0,0.03);
+        }
+        .stat-item { text-align: center; flex: 1; min-width: 200px; }
+        .stat-icon { width: 48px; height: 48px; margin-bottom: 15px; fill: var(--accent-color); }
+        .stat-title { font-weight: 800; color: var(--primary-color); font-size: 1.3rem; margin-bottom: 5px; }
+        .stat-desc { font-size: 0.95rem; color: var(--text-light); margin: 0; }
+
+        /* Services */
+        .services { padding: 100px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card {
+            background: var(--white); padding: 40px 30px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm); transition: 0.4s; text-align: center;
+            border: 1px solid transparent; position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; right: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0); transform-origin: right; transition: 0.4s;
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: rgba(47, 111, 104, 0.1); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon { width: 70px; height: 70px; margin: 0 auto 25px; fill: var(--primary-color); transition: 0.3s; }
+        .service-card:hover .service-icon { fill: var(--accent-color); transform: scale(1.1); }
+
+        /* Portfolio */
+        .portfolio { padding: 100px 0; background-color: #f5f0eb; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .portfolio-item {
+            background: var(--white); border-radius: var(--radius-md); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: 0.4s; cursor: pointer;
+        }
+        .portfolio-item:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .portfolio-img-wrapper {
+            height: 260px; background-color: #e8e4df; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .portfolio-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .portfolio-item:hover .portfolio-img-wrapper img { transform: scale(1.08); }
+        .fallback-svg { display: none; width: 64px; height: 64px; fill: #aaa; }
+        .portfolio-info { padding: 25px; }
+        .portfolio-title { font-weight: 700; font-size: 1.2rem; margin-bottom: 8px; color: var(--text-dark); }
+        .portfolio-cat { font-size: 0.9rem; color: var(--accent-color); font-weight: 600; }
+
+        /* About */
+        .about { padding: 100px 0; text-align: center; max-width: 800px; margin: 0 auto; }
+        .about-text { font-size: 1.15rem; color: var(--text-light); margin-bottom: 20px; }
+
+        /* Contact Form */
+        .booking { padding: 100px 0; background: var(--white); }
+        .booking-form {
+            max-width: 650px; margin: 0 auto; background: var(--bg-color);
+            padding: 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-label { display: block; margin-bottom: 10px; font-weight: 700; color: var(--primary-color); font-size: 0.95rem; }
+        .form-input, .form-select, .form-textarea {
+            width: 100%; padding: 14px 18px; border: 2px solid #e0e0e0; border-radius: var(--radius-sm);
+            font-family: var(--font-main); transition: 0.3s; background: var(--white); color: var(--text-dark);
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary-color); box-shadow: 0 0 0 4px rgba(47, 111, 104, 0.1);
+        }
+        .form-textarea { resize: vertical; min-height: 130px; }
+        .form-hint { font-size: 0.85rem; color: #888; margin-top: 6px; display: block; }
+
+        /* Footer */
+        footer { background-color: var(--primary-color); color: var(--white); padding: 60px 0 30px; text-align: center; }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px; }
+        .footer-content p { color: rgba(255,255,255,0.7); margin-bottom: 10px; font-size: 0.95rem; }
+        .back-to-top {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 30px;
+            background: rgba(255,255,255,0.15); padding: 10px 24px; border-radius: 50px;
+            cursor: pointer; transition: 0.3s; font-size: 0.9rem;
+        }
+        .back-to-top:hover { background: rgba(255,255,255,0.25); transform: translateY(-3px); }
+
+        /* =========================================
+           ۶. پنل مدیریت مخفی (Admin Panel)
+           ========================================= */
+        .admin-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+            z-index: 9999; display: none; align-items: center; justify-content: center;
+        }
+        .admin-overlay.active { display: flex; }
+        .admin-panel {
+            background: var(--white); width: 95%; max-width: 900px; height: 90vh;
+            border-radius: var(--radius-lg); display: flex; overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .admin-sidebar {
+            width: 250px; background: var(--primary-color); color: var(--white);
+            padding: 30px 20px; display: flex; flex-direction: column;
+        }
+        .admin-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+        .admin-nav-btn {
+            background: transparent; border: none; color: rgba(255,255,255,0.7);
+            padding: 12px 15px; text-align: right; cursor: pointer; border-radius: var(--radius-sm);
+            margin-bottom: 10px; font-family: var(--font-main); font-size: 1rem; transition: 0.3s;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .admin-nav-btn:hover, .admin-nav-btn.active { background: rgba(255,255,255,0.15); color: var(--white); }
+        .admin-close { margin-top: auto; background: rgba(255,0,0,0.2); color: #ffcccc; }
+        .admin-close:hover { background: rgba(255,0,0,0.4); color: white; }
+
+        .admin-content { flex: 1; padding: 40px; overflow-y: auto; background: #f8f9fa; }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .admin-card { background: white; padding: 25px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+        .admin-card h3 { color: var(--primary-color); margin-bottom: 15px; font-size: 1.2rem; }
+        .code-output {
+            width: 100%; height: 150px; background: #2d2d2d; color: #a9b7c6;
+            padding: 15px; border-radius: var(--radius-sm); font-family: monospace;
+            font-size: 0.85rem; direction: ltr; text-align: left; resize: vertical; margin-top: 10px; border: none;
+        }
+        .message-item {
+            background: #f0f7f6; padding: 15px; border-radius: var(--radius-sm);
+            margin-bottom: 10px; border-right: 4px solid var(--primary-color);
+        }
+        .message-item strong { color: var(--primary-color); }
+
+        /* Login Modal for Admin */
+        .login-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 10000; display: none;
+            align-items: center; justify-content: center;
+        }
+        .login-modal.active { display: flex; }
+        .login-box {
+            background: white; padding: 40px; border-radius: var(--radius-lg);
+            text-align: center; width: 90%; max-width: 400px;
+        }
+        .login-box input {
+            width: 100%; padding: 12px; margin: 20px 0; text-align: center;
+            font-size: 1.5rem; letter-spacing: 5px; border: 2px solid #ddd; border-radius: var(--radius-sm);
+        }
+
+        /* =========================================
+           ۷. انیمیشن‌ها و مدیا کوئری‌ها
+           ========================================= */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: opacity, transform; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 40px; min-height: auto; }
+            .hero-content { margin-top: 30px; }
+            .hero-content .btn { width: 100%; margin-bottom: 10px; }
+            .nav-links { display: none; } /* منوی موبایل ساده شده برای جلوگیری از پیچیدگی */
+            .mobile-menu-btn { display: block; }
+            .profile-frame { width: 280px; height: 280px; }
+            .admin-panel { flex-direction: column; height: 95vh; }
+            .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 15px; }
+            .admin-title { display: none; }
+            .admin-nav-btn { white-space: nowrap; margin-bottom: 0; margin-left: 10px; font-size: 0.9rem; }
+            .admin-close { margin-top: 0; margin-right: auto; }
+        }
+
+        @media print {
+            header, footer, .booking, .btn, .mobile-menu-btn, .stats-bar, .admin-overlay, .login-modal { display: none !important; }
+            body { background: white; color: black; }
+            .hero, .services, .portfolio { padding: 20px 0; page-break-inside: avoid; }
+            .portfolio-img-wrapper { border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- آیکون‌های SVG (بهینه‌شده برای استفاده مجدد) -->
+    <svg style="display: none;">
+        <defs>
+            <symbol id="icon-logo" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/></symbol>
+            <symbol id="icon-pen" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+            <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+            <symbol id="icon-poster" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/><path d="M7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></symbol>
+            <symbol id="icon-card" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></symbol>
+            <symbol id="icon-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+            <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+            <symbol id="icon-image" viewBox="0 0 24 24"><path d="M21 19H5c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2zM12 12l-3-4h3v4h2V8h3l-3 4z"/></symbol>
+            <symbol id="icon-dashboard" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></symbol>
+            <symbol id="icon-add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+            <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+        </defs>
+    </svg>
+
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- نکته مخفی: ۵ بار کلیک روی لوگو، پنل مدیریت را باز می‌کند -->
+                <div class="logo" id="adminTrigger" onclick="handleLogoClick()">
+                    <svg width="32" height="32" fill="currentColor" aria-hidden="true"><use href="#icon-logo"></use></svg>
+                    <span>محمد امیدیان</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#services">خدمات</a></li>
+                    <li><a href="#portfolio">نمونه‌کارها</a></li>
+                    <li><a href="#about">درباره من</a></li>
+                    <li><a href="#booking" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">درخواست نوبت</a></li>
+                </ul>
+                <button class="mobile-menu-btn" aria-label="منو">
+                    <svg width="28" height="28" fill="var(--primary-color)" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- بخش قهرمان -->
+    <section id="home" class="hero container reveal">
+        <div class="hero-content">
+            <h1>سلام، من <span class="highlight">محمد امیدیان</span> هستم</h1>
+            <h2 style="color: var(--text-light); font-weight: 500; margin-bottom: 1.5rem;">طراح گرافیک و هویت بصری</h2>
+            <p>به دنیای رنگ‌ها و ایده‌های خلاقانه خوش آمدید. من به کسب‌وکار شما کمک می‌کنم تا با یک ظاهر حرفه‌ای و ماندگار، در ذهن مشتریان خود جای بگیرید.</p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#booking" class="btn btn-primary">ثبت درخواست نوبت</a>
+                <a href="#portfolio" class="btn btn-outline">مشاهده نمونه‌کارها</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="profile-frame">
+                <!-- TODO: فایل عکس خود را با نام profile.jpg در کنار این فایل قرار دهید -->
+                <img src="profile.jpg" alt="عکس پروفایل محمد امیدیان" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="default-avatar">
+                    <svg width="80" height="80" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نوار آمار -->
+    <div class="container">
+        <div class="stats-bar reveal">
+            <div class="stat-item">
+                <svg class="stat-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                <div class="stat-title">طراحی ۱۰۰٪ اختصاصی</div>
+                <p class="stat-desc">بدون استفاده از قالب آماده</p>
+            </div>
+            <div class="stat-item">
+                <svg class="stat-icon" aria-hidden="true"><use href="#icon-card"></use></svg>
+                <div class="stat-title">پاسخگویی سریع</div>
+                <p class="stat-desc">احترام به زمان ارزشمند شما</p>
+            </div>
+            <div class="stat-item">
+                <svg class="stat-icon" aria-hidden="true"><use href="#icon-palette"></use></svg>
+                <div class="stat-title">رضایت مشتری</div>
+                <p class="stat-desc">کیفیت، اولویت اول من است</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- خدمات -->
+    <section id="services" class="services container reveal">
+        <h2 class="section-title">خدمات طراحی گرافیک</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <svg class="service-icon" aria-hidden="true"><use href="#icon-logo"></use></svg>
+                <h3>طراحی لوگو</h3>
+                <p>خلق نمادی ماندگار برای برند شما که داستان کسب‌وکارتان را به زیبایی روایت کند.</p>
+                <button onclick="selectService('لوگو')" class="btn btn-accent" style="font-size: 0.9rem; padding: 8px 20px; margin-top: 10px;">درخواست نوبت</button>
+            </div>
+            <div class="service-card">
+                <svg class="service-icon" aria-hidden="true"><use href="#icon-poster"></use></svg>
+                <h3>طراحی پوستر</h3>
+                <p>طراحی پوسترهای تبلیغاتی و رویدادها با ترکیب‌بندی جذاب و رنگ‌بندی حرفه‌ای.</p>
+                <button onclick="selectService('پوستر')" class="btn btn-accent" style="font-size: 0.9rem; padding: 8px 20px; margin-top: 10px;">درخواست نوبت</button>
+            </div>
+            <div class="service-card">
+                <svg class="service-icon" aria-hidden="true"><use href="#icon-palette"></use></svg>
+                <h3>کاور شبکه‌های اجتماعی</h3>
+                <p>طراحی پست و استوری اینستاگرام برای افزایش تعامل و یکپارچگی بصری.</p>
+                <button onclick="selectService('کاور')" class="btn btn-accent" style="font-size: 0.9rem; padding: 8px 20px; margin-top: 10px;">درخواست نوبت</button>
+            </div>
+            <div class="service-card">
+                <svg class="service-icon" aria-hidden="true"><use href="#icon-card"></use></svg>
+                <h3>کارت ویزیت و ست اداری</h3>
+                <p>طراحی کارت ویزیت، سربرگ و پاکت نامه برای ایجاد حس اعتماد و حرفه‌ای‌گری.</p>
+                <button onclick="selectService('کارت ویزیت')" class="btn btn-accent" style="font-size: 0.9rem; padding: 8px 20px; margin-top: 10px;">درخواست نوبت</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- نمونه‌کارها -->
+    <section id="portfolio" class="portfolio reveal">
+        <div class="container">
+            <h2 class="section-title">نمونه‌کارهای اخیر</h2>
+            <div class="portfolio-grid" id="portfolioContainer">
+                
+                <!-- نمونه‌کار ۱ -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img-wrapper">
+                        <!-- TODO: فایل work1.jpg را کنار فایل HTML قرار دهید -->
+                        <img src="work1.jpg" alt="طراحی هویت بصری کافه" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg class="fallback-svg" aria-hidden="true"><use href="#icon-image"></use></svg>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-title">هویت بصری کافه لمیز</div>
+                        <div class="portfolio-cat">طراحی لوگو و منو</div>
+                    </div>
+                </div>
+
+                <!-- نمونه‌کار ۲ -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img-wrapper">
+                        <img src="work2.jpg" alt="کمپین تبلیغاتی" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg class="fallback-svg" aria-hidden="true"><use href="#icon-image"></use></svg>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-title">کمپین تبلیغاتی فروشگاه</div>
+                        <div class="portfolio-cat">پوستر و بنر</div>
+                    </div>
+                </div>
+
+                <!-- نمونه‌کار ۳ -->
+                <div class="portfolio-item">
+                    <div class="portfolio-img-wrapper">
+                        <img src="work3.jpg" alt="کارت ویزیت مدرن" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg class="fallback-svg" aria-hidden="true"><use href="#icon-image"></use></svg>
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="portfolio-title">کارت ویزیت شرکت فناوری</div>
+                        <div class="portfolio-cat">ست اداری کامل</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- درباره من -->
+    <section id="about" class="about container reveal">
+        <h2 class="section-title">درباره محمد امیدیان</h2>
+        <p class="about-text">من یک طراح گرافیک عاشق جزئیات و رنگ‌ها هستم. هدف من فقط طراحی زیبا نیست، بلکه خلق ارتباطی عمیق بین برند شما و مخاطبانتان است. با تجربه در زمینه طراحی هویت بصری، تلاش می‌کنم تا با شنیدن دقیق نیازهای شما، بهترین راه‌حل بصری را ارائه دهم.</p>
+        <p class="about-text">صداقت، تعهد به زمان‌بندی و کیفیت بالا، اصول جدایی‌ناپذیر کاری من هستند.</p>
+    </section>
+
+    <!-- فرم رزرو -->
+    <section id="booking" class="booking reveal">
+        <div class="container">
+            <h2 class="section-title">درخواست نوبت طراحی</h2>
+            <form id="designForm" class="booking-form">
+                <div class="form-group">
+                    <label class="form-label" for="name">نام و نام خانوادگی</label>
+                    <input type="text" id="name" class="form-input" required placeholder="مثال: علی رضایی">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="phone">شماره تماس</label>
+                    <input type="tel" id="phone" class="form-input" required placeholder="09123456789" pattern="^09[0-9]{9}$" title="شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود">
+                    <span class="form-hint">فرمت صحیح: 09xxxxxxxxx</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="serviceType">نوع خدمت مورد نظر</label>
+                    <select id="serviceType" class="form-select" required>
+                        <option value="" disabled selected>انتخاب کنید...</option>
+                        <option value="لوگو">طراحی لوگو</option>
+                        <option value="پوستر">طراحی پوستر</option>
+                        <option value="کاور">کاور شبکه‌های اجتماعی</option>
+                        <option value="کارت ویزیت">کارت ویزیت و ست اداری</option>
+                        <option value="سایر">سایر موارد</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="description">توضیحات کوتاه پروژه</label>
+                    <textarea id="description" class="form-textarea" placeholder="لطفاً ایده، رنگ‌های مورد علاقه یا نیاز خاص خود را توضیح دهید..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ثبت درخواست</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <svg width="28" height="28" fill="white" aria-hidden="true"><use href="#icon-logo"></use></svg>
+                <span>محمد امیدیان</span>
+            </div>
+            <p>تمامی حقوق محفوظ است &copy; <span id="year"></span></p>
+            <p>طراحی شده با عشق و دقت برای رشد کسب‌وکار شما</p>
+            <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="بازگشت به بالای صفحه">
+                بازگشت به بالا ↑
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         بخش پنل مدیریت مخفی (فقط برای شما)
+         ========================================= -->
+    
+    <!-- مودال ورود -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <svg width="50" height="50" fill="var(--primary-color)" style="margin-bottom: 15px;"><use href="#icon-logo"></use></svg>
+            <h3>ورود به پنل مدیریت</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">رمز عبور پیش‌فرض: <strong>1234</strong></p>
+            <input type="password" id="adminPin" maxlength="4" placeholder="****">
+            <button class="btn btn-primary" onclick="checkPin()" style="width: 100%;">ورود</button>
+            <button class="btn btn-outline" onclick="closeLogin()" style="width: 100%; margin-top: 10px; border: none;">انصراف</button>
+        </div>
+    </div>
+
+    <!-- پنل مدیریت اصلی -->
+    <div class="admin-overlay" id="adminPanel">
+        <div class="admin-panel">
+            <div class="admin-sidebar">
+                <div class="admin-title">
+                    <svg width="24" height="24" fill="white"><use href="#icon-dashboard"></use></svg>
+                    پنل مدیریت
+                </div>
+                <button class="admin-nav-btn active" onclick="switchAdminTab('portfolio')">
+                    <svg width="20" height="20" fill="currentColor"><use href="#icon-add"></use></svg> افزودن نمونه‌کار
+                </button>
+                <button class="admin-nav-btn" onclick="switchAdminTab('messages')">
+                    <svg width="20" height="20" fill="currentColor"><use href="#icon-mail"></use></svg> پیام‌های دریافتی
+                </button>
+                <button class="admin-nav-btn" onclick="switchAdminTab('settings')">
+                    <svg width="20" height="20" fill="currentColor"><use href="#icon-palette"></use></svg> تنظیمات ظاهری
+                </button>
+                <button class="admin-nav-btn admin-close" onclick="closeAdmin()">
+                    خروج از پنل
+                </button>
+            </div>
+            
+            <div class="admin-content">
+                <!-- تب افزودن نمونه‌کار -->
+                <div id="tab-portfolio" class="admin-section active">
+                    <h2 style="margin-bottom: 20px; color: var(--primary-color);">افزودن نمونه‌کار جدید</h2>
+                    <div class="admin-card">
+                        <h3>۱. مشخصات پروژه را وارد کنید</h3>
+                        <div class="form-group">
+                            <label class="form-label">عنوان پروژه</label>
+                            <input type="text" id="newPortTitle" class="form-input" placeholder="مثال: طراحی لوگو رستوران">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">دسته‌بندی</label>
+                            <input type="text" id="newPortCat" class="form-input" placeholder="مثال: هویت بصری">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">نام فایل عکس (باید کنار فایل HTML باشد)</label>
+                            <input type="text" id="newPortImg" class="form-input" placeholder="مثال: work5.jpg">
+                        </div>
+                        <button class="btn btn-primary" onclick="generatePortfolioCode()">تولید کد نمونه‌کار</button>
+                    </div>
+
+                    <div class="admin-card" id="codeResultCard" style="display: none;">
+                        <h3>۲. کد تولید شده را کپی کنید</h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">
+                            این کد را کپی کرده و در فایل <code>index.html</code>، دقیقاً قبل از خط <code>&lt;/div&gt;</code> بسته‌شونده‌ی <code>id="portfolioContainer"</code> جایگذاری (Paste) کنید.
+                        </p>
+                        <textarea id="generatedCode" class="code-output" readonly></textarea>
+                        <button class="btn btn-accent" onclick="copyCode()" style="margin-top: 10px;">کپی کد در حافظه</button>
+                    </div>
+                </div>
+
+                <!-- تب پیام‌ها -->
+                <div id="tab-messages" class="admin-section">
+                    <h2 style="margin-bottom: 20px; color: var(--primary-color);">صندوق پیام‌های دریافتی</h2>
+                    <div class="admin-card">
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">
+                            توجه: به دلیل استاتیک بودن سایت، پیام‌ها فقط در حافظه مرورگر <strong>همین دستگاه</strong> ذخیره می‌شوند. برای دریافت واقعی پیام‌ها، دکمه "ارسال در واتساپ" در فرم اصلی فعال است.
+                        </p>
+                        <div id="messagesList">
+                            <p style="text-align: center; color: #999; padding: 20px;">هنوز پیامی ثبت نشده است.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="clearMessages()" style="margin-top: 15px; font-size: 0.9rem;">پاک کردن همه پیام‌ها</button>
+                    </div>
+                </div>
+
+                <!-- تب تنظیمات -->
+                <div id="tab-settings" class="admin-section">
+                    <h2 style="margin-bottom: 20px; color: var(--primary-color);">تنظیمات ظاهری</h2>
+                    <div class="admin-card">
+                        <h3>تغییر رنگ اصلی (سبز)</h3>
+                        <input type="color" id="colorPrimary" value="#2f6f68" style="width: 100%; height: 50px; border: none; cursor: pointer; border-radius: 8px;">
+                    </div>
+                    <div class="admin-card">
+                        <h3>تغییر رنگ تاکیدی (نارنجی)</h3>
+                        <input type="color" id="colorAccent" value="#d98a3c" style="width: 100%; height: 50px; border: none; cursor: pointer; border-radius: 8px;">
+                    </div>
+                    <button class="btn btn-primary" onclick="applyColors()">اعمال تغییرات و دریافت کد CSS</button>
+                    <textarea id="cssOutput" class="code-output" style="display: none; margin-top: 15px;" readonly></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال موفقیت فرم -->
+    <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <svg class="success-icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+            <h3 style="color: var(--primary-color);">درخواست شما ثبت شد!</h3>
+            <p>کارشناسان ما به زودی با شما تماس خواهند گرفت.</p>
+            <div id="summaryBox" style="background: #f0f7f6; padding: 15px; border-radius: 10px; margin: 20px 0; text-align: right; font-size: 0.9rem; color: var(--text-dark); border-right: 4px solid var(--primary-color);"></div>
+            <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background-color: #25D366; width: 100%;">
+                <svg width="20" height="20" fill="white" aria-hidden="true" style="margin-left: 8px;"><use href="#icon-whatsapp"></use></svg>
+                ارسال خلاصه در واتساپ
+            </a>
+            <button onclick="closeModal()" class="btn" style="margin-top: 15px; color: #888; background: transparent;">بستن پنجره</button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ۱. تنظیمات اولیه و انیمیشن‌ها
+        // ==========================================
+        document.getElementById('year').textContent = new Date().toLocaleDateString('fa-IR', { year: 'numeric' });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function selectService(serviceName) {
+            document.getElementById('serviceType').value = serviceName;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // ۲. مدیریت فرم و ذخیره‌سازی
+        // ==========================================
+        const form = document.getElementById('designForm');
+        const modal = document.getElementById('successModal');
+        const summaryBox = document.getElementById('summaryBox');
+        const whatsappLink = document.getElementById('whatsappLink');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('serviceType').value;
+            const desc = document.getElementById('description').value.trim();
+
+            if (!/^09[0-9]{9}$/.test(phone)) {
+                alert('لطفاً شماره موبایل را به فرمت صحیح وارد کنید (مثال: 09123456789)');
+                return;
+            }
+
+            const summaryText = `نام: ${name}\nشماره: ${phone}\nخدمت: ${service}\nتوضیحات: ${desc || 'ندارد'}`;
+            summaryBox.innerHTML = `<strong>خلاصه درخواست:</strong><br><span style="white-space: pre-line; margin-top: 8px; display: block;">${summaryText}</span>`;
+            
+            // TODO: شماره واتساپ خود را اینجا وارد کنید (با ۹۸ و بدون صفر)
+            const waNumber = "989120000000"; 
+            whatsappLink.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(`درخواست طراحی جدید:\n\n${summaryText}`)}`;
+
+            // ذخیره در LocalStorage برای نمایش در پنل مدیریت
+            const messages = JSON.parse(localStorage.getItem('omidian_messages') || '[]');
+            messages.push({ name, phone, service, desc, date: new Date().toLocaleString('fa-IR') });
+            localStorage.setItem('omidian_messages', JSON.stringify(messages));
+
+            modal.classList.add('active');
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+        modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+        // ==========================================
+        // ۳. منطق پنل مدیریت مخفی
+        // ==========================================
+        let logoClicks = 0;
+        function handleLogoClick() {
+            logoClicks++;
+            if (logoClicks === 5) {
+                document.getElementById('loginModal').classList.add('active');
+                logoClicks = 0;
+            }
+            setTimeout(() => { logoClicks = 0; }, 2000); // ریست اگر سریع کلیک نشد
+        }
+
+        function checkPin() {
+            const pin = document.getElementById('adminPin').value;
+            if (pin === '1234') { // رمز عبور پیش‌فرض
+                document.getElementById('loginModal').classList.remove('active');
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminPin').value = '';
+                loadMessages();
+            } else {
+                alert('رمز عبور اشتباه است!');
+            }
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            if(tabName === 'messages') loadMessages();
+        }
+
+        // تولید کد نمونه‌کار جدید
+        function generatePortfolioCode() {
+            const title = document.getElementById('newPortTitle').value || 'عنوان پروژه';
+            const cat = document.getElementById('newPortCat').value || 'دسته‌بندی';
+            const img = document.getElementById('newPortImg').value || 'work.jpg';
+
+            const code = `
+<!-- نمونه‌کار جدید -->
+<div class="portfolio-item">
+    <div class="portfolio-img-wrapper">
+        <img src="${img}" alt="${title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg class="fallback-svg" aria-hidden="true"><use href="#icon-image"></use></svg>
+    </div>
+    <div class="portfolio-info">
+        <div class="portfolio-title">${title}</div>
+        <div class="portfolio-cat">${cat}</div>
+    </div>
+</div>`;
+            
+            document.getElementById('generatedCode').value = code.trim();
+            document.getElementById('codeResultCard').style.display = 'block';
+        }
+
+        function copyCode() {
+            const copyText = document.getElementById("generatedCode");
+            copyText.select();
+            document.execCommand("copy");
+            alert("کد با موفقیت کپی شد! حالا آن را در فایل index.html جایگذاری کنید.");
+        }
+
+        // مدیریت پیام‌ها
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('omidian_messages') || '[]');
+            const container = document.getElementById('messagesList');
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">هنوز پیامی ثبت نشده است.</p>';
+                return;
+            }
+
+            container.innerHTML = messages.map((msg, index) => `
+                <div class="message-item">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <strong>${msg.name}</strong>
+                        <span style="font-size: 0.8rem; color: #888;">${msg.date}</span>
+                    </div>
+                    <div style="font-size: 0.9rem; margin-bottom: 5px;">📞 ${msg.phone} | 🎨 ${msg.service}</div>
+                    <div style="font-size: 0.9rem; color: #555;">📝 ${msg.desc || 'بدون توضیحات'}</div>
+                </div>
+            `).reverse().join('');
+        }
+
+        function clearMessages() {
+            if(confirm('آیا از پاک کردن تمام پیام‌ها مطمئن هستید؟')) {
+                localStorage.removeItem('omidian_messages');
+                loadMessages();
+            }
+        }
+
+        // تنظیمات رنگ
+        function applyColors() {
+            const primary = document.getElementById('colorPrimary').value;
+            const accent = document.getElementById('colorAccent').value;
+            
+            document.documentElement.style.setProperty('--primary-color', primary);
+            document.documentElement.style.setProperty('--accent-color', accent);
+
+            const cssCode = `:root {\n    --primary-color: ${primary};\n    --accent-color: ${accent};\n}`;
+            const cssOutput = document.getElementById('cssOutput');
+            cssOutput.value = cssCode;
+            cssOutput.style.display = 'block';
+            alert('رنگ‌ها به صورت زنده تغییر کردند. برای دائمی کردن، کد CSS بالا را در بخش <style> فایل جایگذاری کنید.');
+        }
+    </script>
+</body>
+</html>
